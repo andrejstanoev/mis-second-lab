@@ -1,11 +1,10 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:second_lab/widgets/meal_grid.dart';
 
 import '../models/meal.dart';
 import '../services/api_service.dart';
-import '../widgets/meal_card.dart';
-import 'meal_detail_screen.dart';
 
 class MealsScreen extends StatefulWidget {
   final String category;
@@ -81,31 +80,7 @@ class _MealsScreenState extends State<MealsScreen> {
                   return const Center(child: Text('No meals found'));
                 }
 
-                return GridView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 8,
-                    mainAxisSpacing: 8,
-                    childAspectRatio: 0.85,
-                  ),
-                  itemCount: meals.length,
-                  itemBuilder: (context, index) {
-                    final meal = meals[index];
-                    return MealCard(
-                      meal: meal,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (context) =>
-                                MealDetailScreen(mealId: meal.id),
-                          ),
-                        );
-                      },
-                    );
-                  },
-                );
+                return MealGrid(meals: meals);
               },
             ),
           ),
